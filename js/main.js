@@ -208,10 +208,11 @@
 
     const val = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || "";
     const checked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((b) => b.value);
-    const total = () => (F.pull.checked ? T.pull : 0) + (val("diner") === "Oui" ? T.diner : 0);
+    const total = () => (val("diner") === "Oui" ? T.diner : (F.pull.checked ? T.pull : 0)); // pull inclus dans la journée complète
 
     function refresh() {
       $("diet-block").hidden = val("diner") !== "Oui";
+      $$('[data-price="pull"]').forEach((el) => { el.textContent = val("diner") === "Oui" ? "(inclus dans la journée complète)" : `(${euro(T.pull)})`; });
       const t = total();
       $("pay-block").hidden = t === 0;
       $("total").textContent = euro(t);

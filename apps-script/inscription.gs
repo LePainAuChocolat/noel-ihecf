@@ -50,7 +50,7 @@ function doPost(e) {
     return json({ ok: false, error: "Allergies et régime alimentaire sont obligatoires pour le dîner." });
   }
 
-  const montant = (pull ? TARIFS.pull : 0) + (diner ? TARIFS.diner : 0);
+  const montant = diner ? TARIFS.diner : (pull ? TARIFS.pull : 0); // pull inclus dans la journée complète
   const paiement = montant > 0 ? p.paiement : "";
   if (montant > 0 && paiement !== "Chèque" && paiement !== "Virement") {
     return json({ ok: false, error: "Choisis ton moyen de paiement." });

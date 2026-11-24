@@ -8,7 +8,7 @@ const CONFIG = {
   nomEvenement: "Noël de l'IHECF",
   sousTitre: "Une journée magique pour les élèves de l'IHECF Nantes",
   lieu: "IHECF Nantes", // ex : "Campus IHECF, 12 rue ..., Nantes"
-  prix: "Concours du pull moche : 2 € · Dîner du soir : 10 €",
+  prix: "Après-midi : gratuit · Concours du pull moche : 2 € · Journée complète (jusqu'à 21h, buffet compris) : 10 €, pull moche inclus",
 
   // Adresse publique du site (affichée avec le QR code dans la partie "Partager")
   urlSite: "https://lepainauchocolat.github.io/noel-ihecf/",
@@ -33,7 +33,7 @@ const CONFIG = {
   // Tant qu'elle est vide, c'est l'ancien Google Form ci-dessus qui s'affiche.
   inscriptionScriptUrl: "https://script.google.com/macros/s/AKfycbwz81IfzbnqmWhj8R6f7gDzVfIjYid4T5xrjZxYbdVeQV-62YpyBvmtC8UpoSEjnz66/exec",
 
-  // Tarifs (en euros) des activités payantes
+  // Tarifs (en euros) des activités payantes. La journée complète (diner) inclut le pull moche.
   tarifs: { pull: 2, diner: 10 },
 
   // Listes proposées dans le formulaire (si l'élève reste dîner)
@@ -52,15 +52,18 @@ const CONFIG = {
   programme: {
     journee: {
       titre: "La journée",
-      horaires: "12h30 – 16h45",
-      intro: "Ouverte à tous les élèves inscrits.",
+      horaires: "12h30 – 21h00",
+      intro: "Après-midi (12h30 – 16h30) gratuit · Journée complète jusqu'à 21h00 : 10 € (concours du pull moche inclus).",
       activites: [
-        { heure: "12h30 – 13h45", titre: "Repas en musique", description: "Chacun amène sa nourriture, avec de la musique en fond sonore. Distribution des pulls IHECF pendant le repas.", icone: "🥪" },
-        { heure: "13h50 – 14h30", titre: "Loup-garou & jeux de société", description: "Parties de loup-garou et jeux de société.", icone: "🐺" },
-        { heure: "14h35 – 15h10", titre: "Blind test", description: "Par équipes de 4 ou 5 : +1 point pour le titre, +1 point pour l'artiste.", icone: "🎵" },
-        { heure: "15h30 – 16h00", titre: "Quiz de culture générale", description: "Testez vos connaissances en culture générale !", icone: "🧠" },
-        { heure: "16h00 – 16h30", titre: "Concours du pull moche", description: "Le jury présélectionne 5 pulls, puis tout le monde vote pour le meilleur. Des prix pour les 3 premiers ! Participation : 2 €.", icone: "🧶" },
-        { heure: "16h30 – 16h45", titre: "Remise des prix", description: "Récompenses des gagnants du concours du pull moche.", icone: "🏆" },
+        { heure: "12h30 – 13h45", titre: "Repas en musique", description: "Chacun amène sa nourriture, avec de la musique en fond sonore. Distribution des sweats pendant le repas.", icone: "🥪" },
+        { heure: "13h50 – 14h30", titre: "Loup-garou & jeux", description: "Parties de loup-garou et jeux de société.", icone: "🐺" },
+        { heure: "14h35 – 15h10", titre: "Blind test", description: "Par équipes de 4 : +1 point pour le titre, +1 point pour l'artiste. Un cadeau pour l'équipe gagnante !", icone: "🎵" },
+        { heure: "15h10 – 15h30", titre: "Pause", description: "", icone: "☕" },
+        { heure: "15h30 – 16h00", titre: "Quiz de culture générale", description: "Par équipes de 4. Un cadeau pour l'équipe gagnante !", icone: "🧠" },
+        { heure: "16h00 – 16h45", titre: "Concours du pull moche", description: "1re manche : le jury (Antoine, Morgane et Lucas) sélectionne un top 5. 2e manche : tous les présents votent, sauf les 5 finalistes. 1 gagnant de 4 à 8 participants, 2 gagnants de 9 à 13, 3 gagnants à partir de 14. Participation : 2 € (incluse dans la journée complète).", icone: "🧶" },
+        { heure: "17h00 – 17h30", titre: "Secret Santa", description: "Échange des cadeaux. Participation gratuite, cadeau de 10 € maximum.", icone: "🎁" },
+        { heure: "17h30 – 18h30", titre: "Jeux", description: "Devine qui je mime, escape game…", icone: "🎭" },
+        { heure: "18h30 – 21h00", titre: "Buffet & animations", description: "Buffet, pendu, photos de nous petits, etc.", icone: "🍽️" },
       ],
     },
     soiree: {
@@ -93,8 +96,8 @@ const CONFIG = {
 
   // --- Menu du dîner ---------------------------------------------------
   menu: {
-    heure: "19h45",
-    prix: "10 € par personne", // laisser "" pour masquer
+    heure: "18h30",
+    prix: "Inclus dans la journée complète (10 €)", // laisser "" pour masquer
     sections: [
       { titre: "Entrée",  plats: ["Velouté de potimarron & éclats de châtaigne", "Option végétarienne disponible"] },
       { titre: "Plat",    plats: ["Suprême de volaille, sauce aux morilles", "Gratin dauphinois & légumes rôtis", "Alternative végétarienne : risotto aux champignons"] },
